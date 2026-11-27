@@ -194,6 +194,18 @@
       ]
     },
     {
+      "slug": "web-development",
+      "title": "Web Development Atlas",
+      "url": "https://github.com/SolutionsAsService/web-development",
+      "group": "maps",
+      "grade": "A-",
+      "line": "282 tools of web development on one map, each its own colour and shape: runtimes, frameworks, build, testing, data and hosting, with alternatives and pairings.",
+      "tags": [
+        "308 pages",
+        "Astro"
+      ]
+    },
+    {
       "slug": "enginedisplay",
       "title": "EngineDisplay",
       "url": "https://enginedisplay.shadw.app",
