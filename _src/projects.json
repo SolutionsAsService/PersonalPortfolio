@@ -244,6 +244,18 @@
       ]
     },
     {
+      "slug": "homestead",
+      "title": "Homestead",
+      "url": "https://homestead.shadw.app",
+      "group": "guides",
+      "grade": "B+",
+      "line": "54 ESP32 and Arduino sketches explained and reviewed: what each does, what it needs, and what a read-through found.",
+      "tags": [
+        "ESP32",
+        "54 sketches"
+      ]
+    },
+    {
       "slug": "lintel",
       "title": "Lintel",
       "url": "https://lintel-financing.vercel.app",
