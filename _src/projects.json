@@ -194,6 +194,18 @@
       ]
     },
     {
+      "slug": "learndart",
+      "title": "LearnDart: Dart, learned by running it",
+      "url": "https://learndart.shadw.app",
+      "group": "guides",
+      "line": "38 lessons in 9 tracks on the Dart language; every one of its 126 examples was run with the real SDK and the output shown is what it printed. Three themes.",
+      "tags": [
+        "38 lessons",
+        "126 run examples",
+        "3 themes"
+      ]
+    },
+    {
       "slug": "web-development",
       "title": "Web Development Atlas",
       "url": "https://github.com/SolutionsAsService/web-development",
@@ -272,7 +284,7 @@
       "title": "StackAtlas",
       "url": "https://techstacks.shadw.app",
       "group": "maps",
-      "line": "A reference to software technology: 205 technologies, 765 recorded relationships (each with its source), a map, a stack builder, 22 stacks, 17 architectures, 110 glossary terms and 22 lessons.",
+      "line": "A reference to software technology: 267 technologies, 1,064 recorded relationships (each with its source), a map, a stack builder, 22 stacks, 17 architectures, 17 comparisons, 110 glossary terms and 30 lessons.",
       "tags": [
         "SvelteKit",
         "Evidenced relationships",
@@ -564,7 +576,7 @@
       "tags": [
         "7 lines",
         "42 stations",
-        "122 tools and topics",
+        "123 tools and topics",
         "Transit map"
       ]
     },
