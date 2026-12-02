@@ -268,6 +268,18 @@
       ]
     },
     {
+      "slug": "stackatlas",
+      "title": "StackAtlas",
+      "url": "https://techstacks.shadw.app",
+      "group": "maps",
+      "line": "A reference to software technology: 205 technologies, 765 recorded relationships (each with its source), a map, a stack builder, 22 stacks, 17 architectures, 110 glossary terms and 22 lessons.",
+      "tags": [
+        "SvelteKit",
+        "Evidenced relationships",
+        "Static + Postgres schema"
+      ]
+    },
+    {
       "slug": "lintel",
       "title": "Lintel",
       "url": "https://lintel-financing.vercel.app",
@@ -548,11 +560,11 @@
       "title": "Coding Roadmap",
       "url": "https://codingroadmap.shadw.app",
       "group": "maps",
-      "line": "Full-stack development drawn as a transit map: seven lines and 41 stations, from frontend to systems, with 119 tools and topics on the way.",
+      "line": "Full-stack development drawn as a transit map: seven lines and 42 stations, from frontend to systems, with 122 tools and topics on the way.",
       "tags": [
         "7 lines",
-        "41 stations",
-        "119 tools and topics",
+        "42 stations",
+        "122 tools and topics",
         "Transit map"
       ]
     },
