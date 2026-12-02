@@ -256,6 +256,18 @@
       ]
     },
     {
+      "slug": "archivum",
+      "title": "ARCHIVUM",
+      "url": "https://architecture.shadw.app",
+      "group": "maps",
+      "grade": "B+",
+      "line": "An interactive architecture atlas: a section drawing that is also the menu, 206 sourced entries, 20 explorable 3D models and 120 generated drawings.",
+      "tags": [
+        "Nuxt",
+        "3D models"
+      ]
+    },
+    {
       "slug": "lintel",
       "title": "Lintel",
       "url": "https://lintel-financing.vercel.app",
