@@ -71,6 +71,20 @@
       ]
     },
     {
+      "slug": "minecraft-mod-music",
+      "title": "Minecraft Mod Music",
+      "url": "https://minecraft-mod-music.shadw.app",
+      "group": "tools",
+      "grade": "A",
+      "featured": true,
+      "line": "18 scored tracks for the Khemet, Olympia and Asgard mods, a listening room with a player bar, and a Fabric mod that plays them by cue.",
+      "tags": [
+        "18 tracks",
+        "Fabric mod",
+        "Generated score art"
+      ]
+    },
+    {
       "slug": "shadw-terrain",
       "title": "SHADW Terrain",
       "url": "https://shadw-terrain.shadw.app",
