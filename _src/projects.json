@@ -294,6 +294,19 @@
       ]
     },
     {
+      "slug": "atlas",
+      "title": "ATLAS",
+      "url": "https://backend-visualizer.shadw.app",
+      "group": "tools",
+      "grade": "B+",
+      "line": "Open a codebase and see every function, every call and how a request runs: a 430-function scan of a real backend, a trace from route to data, in patient-monitor colours.",
+      "tags": [
+        "Vue",
+        "Local host + zip",
+        "6 open-source examples"
+      ]
+    },
+    {
       "slug": "stackatlas",
       "title": "StackAtlas",
       "url": "https://techstacks.shadw.app",
