@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolutionsAsService · {{count}} sites on one sheet</title>
-  <meta name="description" content="{{count}} websites, interactive maps, browser tools and guides by SolutionsAsService, laid out on one contact sheet. Click a frame to look closer." />
-  <meta name="theme-color" content="#0f1013" />
+  <title>SolutionsAsService · {{count}} sites, four chapters</title>
+  <meta name="description" content="{{count}} websites, interactive maps, browser tools and guides by SolutionsAsService, shown as one atlas. Search it, browse it by type, open any site." />
+  <meta name="theme-color" content="#0d1419" />
   <link rel="canonical" href="{{origin}}/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{origin}}/" />
-  <meta property="og:title" content="SolutionsAsService · {{count}} sites on one sheet" />
-  <meta property="og:description" content="Websites, interactive maps, browser tools and guides, ranked by grade on one contact sheet." />
+  <meta property="og:title" content="SolutionsAsService · {{count}} sites, four chapters" />
+  <meta property="og:description" content="Business sites, maps and atlases, browser tools and guides: every site in one searchable atlas." />
   <meta property="og:image" content="{{origin}}/images/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -20,14 +20,13 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip" href="#sheets">Skip to the sheets</a>
+  <a class="skip" href="#atlas">Skip to the atlas</a>
 
   <header class="top">
     <div class="wrap">
       <a class="mark" href="./" aria-label="SolutionsAsService, home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>SolutionsAsService</span></a>
       <nav aria-label="Primary">
-        <a href="#sheets">Sheets</a>
-        <a href="#grades">Grades</a>
+        <a href="#atlas">Atlas</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -39,38 +38,31 @@
       <div class="wrap">
         <div class="hero-head">
           <div>
-            <p class="kicker">Studio index · contact sheet</p>
-            <h1 id="hero-h"><span class="num">{{count}}</span> sites on one sheet.</h1>
+            <p class="kicker">Studio atlas</p>
+            <h1 id="hero-h"><span class="num">{{count}}</span> sites, four chapters.</h1>
           </div>
-          <div class="hero-side">
-            <p class="lede">A portfolio of websites, interactive maps, browser tools and guides by SolutionsAsService. Click a frame to open it.</p>
-            <div class="legend" role="group" aria-label="Filter the sheet by type">
-              <button type="button" class="chip" data-filter="all" aria-pressed="true"><span class="sw sw-all" aria-hidden="true"></span>All <b>{{count}}</b></button>
-              {{filters}}
-            </div>
+          <form class="find" role="search" onsubmit="return false">
+            <label for="q" class="sr-only">Search all {{count}} sites</label>
+            <input id="q" type="search" placeholder="Search all {{count}} sites: map, rust, plumbing…" autocomplete="off" spellcheck="false" />
+          </form>
+        </div>
+        <ol class="cabinet" aria-label="The four chapters">{{cabinet}}
+        </ol>
+      </div>
+    </section>
+
+    <section class="atlas" id="atlas" aria-labelledby="atlas-h">
+      <div class="wrap">
+        <div class="atlas-bar">
+          <h2 id="atlas-h">Every site</h2>
+          <div class="legend" role="group" aria-label="Filter by type">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true"><span class="sw sw-all" aria-hidden="true"></span>All <b>{{count}}</b></button>
+            {{filters}}
           </div>
         </div>
-        <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
-        <ol class="wall" id="wall" aria-label="All {{count}} sites, ranked by grade">{{wall}}
-        </ol>
-        <p class="wall-cap"><span id="readout">Best grade first. Edge colour = type. Corner letter = the owner's grade. "Concept" marks design studies.</span> <a class="jump" href="#sheets">Browse by type ↓</a></p>
-      </div>
-    </section>
-
-    <section class="grades zone-night" id="grades" aria-labelledby="grades-h">
-      <div class="wrap">
-        <p class="kicker">How the work grades</p>
-        <h2 id="grades-h">{{graded}} graded, {{ungraded}} not yet graded.</h2>
-        <p class="lead">A grade is the site owner's own rating of a finished design, A+ highest. Each bar is one grade, split by type; the number in a segment is how many sites.</p>
-        <figure class="ladder" aria-labelledby="grades-h">
-          {{ladder}}
-        </figure>
-      </div>
-    </section>
-
-    <section class="sheets zone-day" id="sheets" aria-label="The sheets, by type">
-      <div class="wrap">
-        {{sheets}}
+        <p class="status" id="filter-status" role="status" aria-live="polite">Showing all {{count}} sites, A to Z in each chapter.</p>
+        {{chapters}}
+        <p class="none" id="none" hidden>No site matches that. Try a shorter word, or clear the search.</p>
       </div>
     </section>
 
@@ -111,7 +103,7 @@
     <div class="loupe-in">
       <figure class="loupe-fig"><img id="loupe-img" alt="" width="1200" height="750" /></figure>
       <div class="loupe-meta">
-        <p class="loupe-type"><span class="stamp" id="loupe-grade"></span><span id="loupe-group"></span></p>
+        <p class="loupe-type"><span id="loupe-group"></span></p>
         <h2 id="loupe-t"></h2>
         <p id="loupe-line"></p>
         <ul class="tags" id="loupe-tags"></ul>
