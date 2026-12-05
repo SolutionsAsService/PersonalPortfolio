@@ -2,19 +2,23 @@
   "groups": [
     {
       "id": "business",
-      "label": "Business sites"
+      "label": "Business sites",
+      "blurb": "Sites that make the phone ring"
     },
     {
       "id": "maps",
-      "label": "Maps & atlases"
+      "label": "Maps & atlases",
+      "blurb": "Big subjects made navigable"
     },
     {
       "id": "tools",
-      "label": "Tools & apps"
+      "label": "Tools & apps",
+      "blurb": "One job, done in the browser"
     },
     {
       "id": "guides",
-      "label": "Guides"
+      "label": "Guides",
+      "blurb": "Learn it one page at a time"
     }
   ],
   "projects": [
@@ -1089,6 +1093,17 @@
       "line": "A scientific calculator in the browser that shows how it read your maths: trig, logs, roots, constants and a paper tape.",
       "tags": [
         "Calculator"
+      ]
+    },
+    {
+      "slug": "emojis-encyclopedia",
+      "title": "Emoji Encyclopedia",
+      "url": "https://emojis-encyclopedia.shadw.app",
+      "group": "tools",
+      "line": "Every Unicode emoji on one plate: nine families, search by name or codepoint, and a detail sheet for each.",
+      "tags": [
+        "Search",
+        "Static HTML"
       ]
     }
   ]

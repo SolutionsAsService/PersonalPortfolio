@@ -188,3 +188,10 @@ The panel's main failure in this run came from the instrument, not the doctrine.
 ## 2026-10-29 update
 - Added Stargazer Spas and Waves Window tiles (business group, after Copperline).
 - Moved the site into `site/` with root and site `vercel.json` files and a root redirect `index.html`, per the deploy rule. Audit at 1280/390/320: 0 issues.
+
+## 2026-12-05 makeover: studio atlas (Full run on an existing site, Adaptive, lean, bounded, no sub-agent panel)
+- Brief: drop the grade-ranked contact sheet and the grade chart; find a better display of all sites; add Emoji Encyclopedia.
+- Hero: four panes, one per chapter, each a mosaic of real screenshots with its computed count; complete in the first viewport (pane bottom 490px at 1280x800, 659px at 375x812, 640px at 390x844; no sideways scroll). Below: a searchable atlas, a tinted wash per chapter, A to Z inside each. Grade stamps, the grade ladder and grade ordering are gone.
+- Palette source: HTTP status classes (2xx Business green, 1xx Guides blue, 3xx Maps violet, 4xx Tools amber). Min pairwise ΔE76: 56.3 on night, 59.8 for the inks on paper; hues 7.2 to 10.2:1 on night, inks 5.0 to 6.1:1 on paper.
+- Measured: 94 cards = 94 projects; pane counts 20 + 22 + 22 + 30 = 94 (the build fails if not); 0 text under 12px, 0 targets under 44px, 0 page errors at the three sizes.
+- Not done: no critic panel (S2 and S3 unmet), no iOS device, favorites-style states not applicable. Resume with `full`: Krug, Debord, Cairo, Mace seats on the rendered page.
