@@ -1104,6 +1104,30 @@
         "Rails",
         "Next.js"
       ]
+    },
+    {
+      "slug": "autheo-mcp",
+      "title": "Autheo MCP",
+      "url": "https://autheo-mcp-site.shadw.app",
+      "group": "tools",
+      "line": "Four pages of tools for AI: read the chain, Marketplace and DevHub, and deploy with a preview and a confirm.",
+      "tags": [
+        "Next.js export",
+        "55 tools",
+        "Graded A"
+      ]
+    },
+    {
+      "slug": "autheo-dev-docs",
+      "title": "Autheo Developer Docs",
+      "url": "https://autheo-dev-docs.shadw.app",
+      "group": "guides",
+      "line": "44 pages of developer docs: dark and light, search, copy buttons and a start-building home.",
+      "tags": [
+        "Next.js export",
+        "44 pages",
+        "Graded A"
+      ]
     }
   ]
 }
