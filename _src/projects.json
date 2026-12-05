@@ -1091,6 +1091,19 @@
       "tags": [
         "Calculator"
       ]
+    },
+    {
+      "slug": "learnruby",
+      "title": "Learn Ruby (RubyForge 2.0)",
+      "url": "https://learnruby.shadw.app",
+      "group": "guides",
+      "line": "Ruby and Ruby on Rails in 32 lessons where every Ruby example was run with real Ruby 3.3 and its output recorded, 18 exercises that run in your browser on WebAssembly Ruby, a 61-concept graph and a ruby-cut gem hero with one facet per module. Rails behaviour is described, not executed.",
+      "tags": [
+        "Run and recorded",
+        "In-browser Ruby",
+        "Rails",
+        "Next.js"
+      ]
     }
   ]
 }
