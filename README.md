@@ -1,6 +1,6 @@
 # SolutionsAsService — portfolio
 
-A one-page index of live projects: each card opens the real site. Static site, deployed on Vercel.
+A one-page showcase of projects: selected work up top, then every other site by kind. Each card opens the real site. Grades are kept in the data for ordering only and are never shown. Static site, deployed on Vercel.
 
 ## Add or change a project
 

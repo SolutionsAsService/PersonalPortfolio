@@ -3,99 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolutionsAsService · {{count}} sites on one sheet</title>
-  <meta name="description" content="{{count}} websites, interactive maps, browser tools and guides by SolutionsAsService, laid out on one contact sheet. Click a frame to look closer." />
-  <meta name="theme-color" content="#0f1013" />
+  <title>SolutionsAsService · Websites, maps and tools</title>
+  <meta name="description" content="{{count}} websites, interactive maps, browser tools and guides designed and built by SolutionsAsService. Open any of them." />
+  <meta name="theme-color" content="#f4f1ea" />
   <link rel="canonical" href="{{origin}}/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{origin}}/" />
-  <meta property="og:title" content="SolutionsAsService · {{count}} sites on one sheet" />
-  <meta property="og:description" content="Websites, interactive maps, browser tools and guides, ranked by grade on one contact sheet." />
+  <meta property="og:title" content="SolutionsAsService · Websites, maps and tools" />
+  <meta property="og:description" content="{{count}} sites designed and built: businesses, maps, tools and guides." />
   <meta property="og:image" content="{{origin}}/images/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip" href="#sheets">Skip to the sheets</a>
+  <a class="skip" href="#work">Skip to the work</a>
 
   <header class="top">
     <div class="wrap">
-      <a class="mark" href="./" aria-label="SolutionsAsService, home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>SolutionsAsService</span></a>
+      <a class="mark" href="./" aria-label="SolutionsAsService, home"><i aria-hidden="true"></i><span>SolutionsAsService</span></a>
       <nav aria-label="Primary">
-        <a href="#sheets">Sheets</a>
-        <a href="#grades">Grades</a>
+        <a href="#work">Work</a>
+        <a href="#all">All sites</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="top" aria-labelledby="hero-h">
-      <div class="wrap">
-        <div class="hero-head">
-          <div>
-            <p class="kicker">Studio index · contact sheet</p>
-            <h1 id="hero-h"><span class="num">{{count}}</span> sites on one sheet.</h1>
-          </div>
-          <div class="hero-side">
-            <p class="lede">A portfolio of websites, interactive maps, browser tools and guides by SolutionsAsService. Click a frame to open it.</p>
-            <div class="legend" role="group" aria-label="Filter the sheet by type">
-              <button type="button" class="chip" data-filter="all" aria-pressed="true"><span class="sw sw-all" aria-hidden="true"></span>All <b>{{count}}</b></button>
-              {{filters}}
-            </div>
-          </div>
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Design and build studio</p>
+          <h1 id="hero-h">Websites, maps and tools that look as good as they work.</h1>
+          <p class="lede"><span class="num">{{count}}</span> sites shipped so far: {{types}}.</p>
+          <p class="hero-actions"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Start a project</a></p>
         </div>
+        <div class="hero-shots" aria-hidden="true">{{hero_imgs}}</div>
+      </div>
+    </section>
+
+    <section class="selected" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="work-h">Selected work</h2><p>A few favourites. Each opens the live site.</p></header>
+        <ul class="works featured">{{featured}}
+        </ul>
+      </div>
+    </section>
+
+    <section class="all" id="all" aria-labelledby="all-h">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="all-h">Everything else</h2><p>{{nrest}} more sites, by kind.</p></header>
+        <div class="pills" role="group" aria-label="Filter by kind">{{filters}}</div>
         <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
-        <ol class="wall" id="wall" aria-label="All {{count}} sites, ranked by grade">{{wall}}
-        </ol>
-        <p class="wall-cap"><span id="readout">Best grade first. Edge colour = type. Corner letter = the owner's grade. "Concept" marks design studies.</span> <a class="jump" href="#sheets">Browse by type ↓</a></p>
+        <ul class="works" id="works">{{works}}
+        </ul>
+        <p class="more-wrap"><button type="button" class="btn ghost" id="more" hidden>Show more</button></p>
       </div>
     </section>
 
-    <section class="grades zone-night" id="grades" aria-labelledby="grades-h">
-      <div class="wrap">
-        <p class="kicker">How the work grades</p>
-        <h2 id="grades-h">{{graded}} graded, {{ungraded}} not yet graded.</h2>
-        <p class="lead">A grade is the site owner's own rating of a finished design, A+ highest. Each bar is one grade, split by type; the number in a segment is how many sites.</p>
-        <figure class="ladder" aria-labelledby="grades-h">
-          {{ladder}}
-        </figure>
-      </div>
-    </section>
-
-    <section class="sheets zone-day" id="sheets" aria-label="The sheets, by type">
-      <div class="wrap">
-        {{sheets}}
-      </div>
-    </section>
-
-    <section class="about zone-night" id="about" aria-labelledby="about-h">
+    <section class="about" id="about" aria-labelledby="about-h">
       <div class="wrap two">
-        <h2 id="about-h">About the studio</h2>
+        <h2 id="about-h">About</h2>
         <div class="prose">
-          <p>SolutionsAsService designs and builds for the web: sites for businesses that need the phone to ring, maps that make a big subject navigable, and small tools that do one job well.</p>
-          <ul class="facts">
-            <li><span>Build</span><span class="v">HTML, CSS and JavaScript; Three.js for 3D; Vue for apps</span></li>
-            <li><span>Ship</span><span class="v">Shadw and Vercel, straight from&nbsp;<code>main</code></span></li>
-            <li><span>Check</span><span class="v">Contrast, keyboard and phone-width measurements on recent builds</span></li>
-          </ul>
+          <p>SolutionsAsService designs and builds for the web: sites for businesses that need the phone to ring, maps that make a big subject easy to move around, and small tools that do one job well.</p>
+          <dl class="facts">
+            <div><dt>Build</dt><dd>HTML, CSS and JavaScript; Three.js for 3D; Vue for apps</dd></div>
+            <div><dt>Ship</dt><dd>Shadw and Vercel, straight from <code>main</code></dd></div>
+            <div><dt>Check</dt><dd>Contrast, keyboard and phone-width checks on recent builds</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="contact zone-night" id="contact" aria-labelledby="contact-h">
-      <div class="wrap two">
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
         <h2 id="contact-h">Have something to build?</h2>
-        <div>
-          <!-- Email slot: when the address exists, add <a class="big-link" href="mailto:ADDRESS">ADDRESS</a> here and drop "on its way" below. -->
-          <a class="big-link" href="https://github.com/SolutionsAsService" target="_blank" rel="noopener">Message us on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="muted">github.com/SolutionsAsService. Open an issue on any project or send a message there. A direct email address is on its way.</p>
-        </div>
+        <!-- Email slot: when the address exists, add <a class="btn" href="mailto:ADDRESS">ADDRESS</a> here and drop "on its way" below. -->
+        <p><a class="btn big" href="https://github.com/SolutionsAsService" target="_blank" rel="noopener">Message us on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <p class="muted">github.com/SolutionsAsService. Open an issue on any project or send a message there. A direct email address is on its way.</p>
       </div>
     </section>
   </main>
@@ -107,27 +97,6 @@
     </div>
   </footer>
 
-  <dialog id="loupe" aria-labelledby="loupe-t">
-    <div class="loupe-in">
-      <figure class="loupe-fig"><img id="loupe-img" alt="" width="1200" height="750" /></figure>
-      <div class="loupe-meta">
-        <p class="loupe-type"><span class="stamp" id="loupe-grade"></span><span id="loupe-group"></span></p>
-        <h2 id="loupe-t"></h2>
-        <p id="loupe-line"></p>
-        <ul class="tags" id="loupe-tags"></ul>
-        <p class="loupe-host mono" id="loupe-host"></p>
-        <div class="loupe-actions">
-          <a class="btn" id="loupe-visit" href="#" target="_blank" rel="noopener">Visit the site<span class="sr-only"> (opens in a new tab)</span></a>
-          <button type="button" class="btn ghost" id="loupe-prev" aria-label="Previous site">←</button>
-          <button type="button" class="btn ghost" id="loupe-next" aria-label="Next site">→</button>
-          <button type="button" class="btn ghost" id="loupe-close">Close</button>
-        </div>
-        <p class="loupe-count mono" id="loupe-count" aria-live="polite"></p>
-      </div>
-    </div>
-  </dialog>
-
-  <script type="application/json" id="site-data">{{data}}</script>
   <script src="js/site.js"></script>
 </body>
 </html>
