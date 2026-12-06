@@ -50,84 +50,49 @@ def thumb(p):
     return f'<span class="thumb ph" aria-hidden="true">{e(ini(p))}<small>no image yet</small></span>'
 
 
-def stamp(p):
-    return f'<b class="stamp"><span class="sr-only">Grade </span>{e(p["grade"])}</b>' if p.get("grade") else ""
-
-
 def concept(p):
     return p["line"].lower().startswith("concept") or any(t.lower().startswith("concept") for t in p.get("tags", []))
 
 
-def tile(p, i):
-    g = p.get("grade", "")
-    lab = f'{p["title"]}, {groups[p["group"]]}' + (f", grade {g}" if g else ", not yet graded")
-    return (f'\n          <li><button type="button" class="tile g-{p["group"]}" data-i="{i}" '
-            f'aria-label="{e(lab)}. Open details.">{thumb(p)}{stamp(p)}{'<i class="cn">Concept</i>' if concept(p) else ''}</button></li>')
+def shot(p, big=False):
+    if has("work", p):
+        w = "(max-width: 700px) 100vw, 66vw" if big else "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        return (f'<img src="images/work/{p["slug"]}-600.jpg" srcset="images/work/{p["slug"]}-600.jpg 600w, '
+                f'images/work/{p["slug"]}-1200.jpg 1200w" sizes="{w}" width="600" height="375" alt="" loading="lazy" />')
+    return f'<span class="ph" aria-hidden="true">{e(ini(p))}</span>'
 
 
-def card(p):
-    tags = "".join(f"<li>{e(t)}</li>" for t in p.get("tags", []))
-    img = (f'<img src="images/work/{p["slug"]}-600.jpg" srcset="images/work/{p["slug"]}-600.jpg 600w, '
-           f'images/work/{p["slug"]}-1200.jpg 1200w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" '
-           f'width="600" height="375" alt="" loading="lazy" />') if has("work", p) else ph(p, "shot")
+def work(p, big=False):
+    tags = "".join(f"<li>{e(t)}</li>" for t in p.get("tags", [])[:3])
+    cn = '<i class="cn">Concept</i>' if concept(p) else ""
     return f"""
-          <li class="card g-{p['group']}" id="work-{p['slug']}">
+          <li class="work{' big' if big else ''} g-{p['group']}" data-g="{p['group']}">
             <a href="{e(p['url'])}" target="_blank" rel="noopener">
-              {img}
-              <span class="meta"><span class="row">{stamp(p)}<span class="title">{e(p['title'])}</span></span>
+              <span class="frame">{shot(p, big)}{cn}</span>
+              <span class="meta"><span class="kind">{e(groups[p['group']])}</span>
+              <span class="title">{e(p['title'])}</span>
               <span class="line">{e(p['line'])}</span>
-              <span class="host mono">{e(host(p['url']))}<span class="sr-only"> (opens in a new tab)</span></span></span>
+              <span class="host">{e(host(p['url']))}<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></span></span>
             </a>
             <ul class="tags">{tags}</ul>
           </li>"""
 
 
-wall = "".join(tile(p, i) for i, p in enumerate(ranked))
-filters = "".join(
-    f'<button type="button" class="chip" data-filter="{g["id"]}" aria-pressed="false">'
-    f'<span class="sw g-{g["id"]}" aria-hidden="true"></span>{e(g["label"])} <b>{sum(p["group"] == g["id"] for p in projects)}</b></button>'
+featured = [p for p in ranked if p.get("featured")]
+rest = [p for p in ranked if not p.get("featured")]
+featured_html = "".join(work(p, True) for p in featured)
+all_html = "".join(work(p) for p in rest)
+filters = '<button type="button" class="pill" data-filter="all" aria-pressed="true">All <b>%d</b></button>' % len(rest) + "".join(
+    f'<button type="button" class="pill" data-filter="{g["id"]}" aria-pressed="false">{e(g["label"])} <b>{sum(p["group"] == g["id"] for p in rest)}</b></button>'
     for g in data["groups"])
-
-sheets = ""
-for g in data["groups"]:
-    ps = [p for p in ranked if p["group"] == g["id"]]
-    sheets += f"""
-        <section class="sheet g-{g['id']}" id="sheet-{g['id']}" aria-labelledby="h-{g['id']}">
-          <h2 id="h-{g['id']}"><span class="sw g-{g['id']}" aria-hidden="true"></span>{e(g['label'])} <span class="n">{len(ps)}</span></h2>
-          <ul class="cards">{''.join(card(p) for p in ps)}
-          </ul>
-        </section>"""
-
-graded = [p for p in projects if p.get("grade")]
-rows = []
-mx = 1
-for gr in GRADES:
-    ps = [p for p in graded if p["grade"] == gr]
-    if ps:
-        rows.append((gr, ps))
-        mx = max(mx, len(ps))
-ladder = '<ul class="bars">'
-for gr, ps in rows:
-    segs = "".join(
-        f'<i class="g-{g["id"]}" style="flex:{n}">{n}</i>'
-        for g in data["groups"] if (n := sum(p["group"] == g["id"] for p in ps)))
-    desc = ", ".join(f'{n} {groups[gid].lower()}' for gid in groups if (n := sum(p["group"] == gid for p in ps)))
-    ladder += (f'<li><span class="gl">{e(gr)}</span><span class="track" style="width:{len(ps) * 100 // mx}%" '
-               f'role="img" aria-label="Grade {e(gr)}: {len(ps)} sites ({e(desc)})">{segs}</span>'
-               f'<span class="gn mono">{len(ps)}</span></li>')
-ladder += "</ul>"
-ladder += '<ul class="key" aria-label="Type colours">' + "".join(
-    f'<li><span class="sw g-{g["id"]}" aria-hidden="true"></span>{e(g["label"])} ({sum(p["group"] == g["id"] for p in graded)} graded)</li>'
-    for g in data["groups"]) + "</ul>"
-
-dataj = json.dumps([
-    {"t": p["title"], "u": p["url"], "g": p["group"], "gl": groups[p["group"]], "gr": p.get("grade", ""),
-     "l": p["line"], "tags": p.get("tags", []), "s": p["slug"], "img": has("work", p)}
-    for p in ranked], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+types = ", ".join(f'{sum(p["group"] == g["id"] for p in projects)} {g["label"].lower()}' for g in data["groups"])
+hero_imgs = "".join(
+    f'<img src="images/work/{p["slug"]}-1200.jpg" width="1200" height="750" alt="" {"fetchpriority=high " if i == 0 else "loading=lazy "}/>'
+    for i, p in enumerate(featured[:3]) if has("work", p))
 
 out = (SRC / "template.html").read_text(encoding="utf-8")
-for k, v in {"count": len(projects), "origin": ORIGIN, "wall": wall, "filters": filters, "sheets": sheets,
-             "ladder": ladder, "data": dataj, "concepts": sum(concept(p) for p in projects), "graded": len(graded), "ungraded": len(projects) - len(graded)}.items():
+for k, v in {"count": len(projects), "origin": ORIGIN, "featured": featured_html, "works": all_html, "filters": filters,
+             "types": types, "hero_imgs": hero_imgs, "nrest": len(rest)}.items():
     out = out.replace("{{" + k + "}}", str(v))
 assert "{{" not in out, "unfilled placeholder"
 (ROOT / "index.html").write_text(out, encoding="utf-8", newline="\n")
@@ -153,13 +118,12 @@ if not (ROOT / "images" / "og.jpg").exists():
 for p in projects:
     if not has("thumb", p) or not has("work", p):
         print("note: placeholder used for", p["slug"])
-n = len(re.findall(r'class="tile ', out))
-if n != len(projects) or len(re.findall(r'class="card ', out)) != len(projects):
-    bad.append("tile/card count differs from data")
+if len(re.findall(r'<li class="work', out)) != len(projects):
+    bad.append("work count differs from data")
+if re.search(r'\bgrades?\b|class="stamp', out, re.I):
+    bad.append("grades must not appear on the page")
 if f'<span class="num">{len(projects)}</span>' not in out:
     bad.append("hero count differs from data")
-if sum(len(ps) for _, ps in rows) != len(graded):
-    bad.append("ladder total differs from graded count")
 if bad:
     print("BUILD CHECK FAILED:", "; ".join(bad))
     sys.exit(1)
