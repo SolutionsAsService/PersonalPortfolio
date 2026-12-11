@@ -346,18 +346,6 @@
       ]
     },
     {
-      "slug": "stackatlas",
-      "title": "StackAtlas",
-      "url": "https://techstacks.shadw.app",
-      "group": "maps",
-      "line": "A reference to software technology: 267 technologies, 1,064 recorded relationships (each with its source), a map, a stack builder, 22 stacks, 17 architectures, 17 comparisons, 110 glossary terms and 30 lessons.",
-      "tags": [
-        "SvelteKit",
-        "Evidenced relationships",
-        "Static + Postgres schema"
-      ]
-    },
-    {
       "slug": "world-cities",
       "title": "World Cities",
       "url": "https://world-cities.shadw.app",
@@ -367,6 +355,19 @@
         "Data browser",
         "GeoNames",
         "Static"
+      ],
+      "grade": "B+"
+    },
+    {
+      "slug": "stackatlas",
+      "title": "StackAtlas",
+      "url": "https://techstacks.shadw.app",
+      "group": "maps",
+      "line": "A reference to software technology: 267 technologies, 1,064 recorded relationships (each with its source), a map, a stack builder, 22 stacks, 17 architectures, 17 comparisons, 110 glossary terms and 30 lessons.",
+      "tags": [
+        "SvelteKit",
+        "Evidenced relationships",
+        "Static + Postgres schema"
       ]
     },
     {
