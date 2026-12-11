@@ -371,6 +371,18 @@
       ]
     },
     {
+      "slug": "reversegeo",
+      "title": "ReverseGeo",
+      "url": "https://reversegeo.shadw.app",
+      "group": "tools",
+      "line": "Coordinates in, country code out: a Rails app and JSON API around a Ruby gem, with a zoomable map of 258 zones, batch lookup of up to 500 points, shareable links and CSV download.",
+      "tags": [
+        "Rails",
+        "Ruby gem",
+        "JSON API"
+      ]
+    },
+    {
       "slug": "lintel",
       "title": "Lintel",
       "url": "https://lintel-financing.vercel.app",
