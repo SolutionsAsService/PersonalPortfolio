@@ -383,6 +383,18 @@
       ]
     },
     {
+      "slug": "blockchain",
+      "title": "Blockchain Library",
+      "url": "https://blockchain.shadw.app",
+      "group": "tools",
+      "line": "335 research papers on blockchains, sorted into nine topics and searchable by topic, year and length, each readable in the browser straight from GitHub.",
+      "tags": [
+        "Static site",
+        "Search and filters",
+        "Topic hashes"
+      ]
+    },
+    {
       "slug": "lintel",
       "title": "Lintel",
       "url": "https://lintel-financing.vercel.app",
