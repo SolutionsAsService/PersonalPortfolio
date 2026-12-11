@@ -335,7 +335,7 @@
     {
       "slug": "tree-gen",
       "title": "Tree Gen",
-      "url": "https://github.com/SolutionsAsService/tree-gen",
+      "url": "https://tree-gen.shadw.app",
       "group": "tools",
       "grade": "B+",
       "line": "Grow a pixel tree from a seed: nine species, eight palettes, PNG, SVG and JSON, drawn in about 5 ms by a Rust server.",
