@@ -358,6 +358,18 @@
       ]
     },
     {
+      "slug": "world-cities",
+      "title": "World Cities",
+      "url": "https://world-cities.shadw.app",
+      "group": "maps",
+      "line": "34,267 cities in 244 countries drawn as one treemap of city lights, with a browser to search, filter and export them.",
+      "tags": [
+        "Data browser",
+        "GeoNames",
+        "Static"
+      ]
+    },
+    {
       "slug": "lintel",
       "title": "Lintel",
       "url": "https://lintel-financing.vercel.app",
