@@ -1205,6 +1205,20 @@
         "Light and dark"
       ],
       "grade": "B-"
+    },
+    {
+      "slug": "combat-theory",
+      "title": "Combat Theory",
+      "url": "https://combattheory.shadw.app",
+      "group": "guides",
+      "grade": "B+",
+      "line": "30 ideas about how wars are fought, in six fields: a colour poster of the whole set, a filter browser, a timeline and a page for each, all built from the repository's own JSON.",
+      "tags": [
+        "Static site",
+        "Search and filters",
+        "Timeline",
+        "JSON source"
+      ]
     }
   ]
 }
