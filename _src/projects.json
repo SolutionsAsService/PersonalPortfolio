@@ -1192,6 +1192,19 @@
         "Rails",
         "Next.js"
       ]
+    },
+    {
+      "slug": "realestate-demo",
+      "title": "Real Estate Demo",
+      "url": "https://realestatedemo-legacy.shadw.app",
+      "group": "business",
+      "line": "A demo California real estate company site with five switchable themes: the original blue and orange plus four building eras, each in light and dark.",
+      "tags": [
+        "Static site",
+        "Theming",
+        "Light and dark"
+      ],
+      "grade": "B-"
     }
   ]
 }
