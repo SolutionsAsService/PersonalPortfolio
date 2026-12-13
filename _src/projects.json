@@ -359,6 +359,20 @@
       "grade": "B+"
     },
     {
+      "slug": "history-of-music",
+      "title": "History of Music",
+      "url": "https://history-of-music.shadw.app",
+      "group": "maps",
+      "grade": "B+",
+      "line": "79 landmarks from a bone flute to streaming, on a five-line score, with an interactive timeline, a map with a time slider, and pages on the rooms and the money.",
+      "tags": [
+        "Static site",
+        "Timeline",
+        "Map",
+        "Data graphic"
+      ]
+    },
+    {
       "slug": "stackatlas",
       "title": "StackAtlas",
       "url": "https://techstacks.shadw.app",
