@@ -519,6 +519,20 @@
       ]
     },
     {
+      "slug": "geoelements",
+      "title": "GeoElements",
+      "url": "https://geoelements.shadw.app",
+      "group": "maps",
+      "grade": "B",
+      "line": "All 118 elements as a periodic table you can colour six ways, with each one's share of the Earth's crust, trend charts, a discovery timeline and a page per element, built from one validated JSON file each.",
+      "tags": [
+        "Static site",
+        "Periodic table",
+        "Data graphic",
+        "JSON source"
+      ]
+    },
+    {
       "slug": "website-toolkit",
       "title": "website-toolkit",
       "url": "https://website-toolkit.shadw.app",
