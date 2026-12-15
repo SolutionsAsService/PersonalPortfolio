@@ -546,6 +546,20 @@
       ]
     },
     {
+      "slug": "learnpython",
+      "title": "LearnPython",
+      "url": "https://learnpython.shadw.app",
+      "group": "guides",
+      "grade": "B-",
+      "line": "27 Python lessons and 27 exercises where every code block was run for real, plus the repository's own sample scripts shown with their real output, drawn maps and charts.",
+      "tags": [
+        "Static site",
+        "Lessons",
+        "Exercises",
+        "Runs in the browser"
+      ]
+    },
+    {
       "slug": "khemet",
       "title": "Khemet: Sands of the Ancient Gods",
       "url": "https://minecraft-khemet.shadw.app",
