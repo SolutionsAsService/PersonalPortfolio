@@ -560,6 +560,34 @@
       ]
     },
     {
+      "slug": "graphsite",
+      "title": "GraphSite",
+      "url": "https://graphsite.shadw.app",
+      "group": "guides",
+      "grade": "A-",
+      "line": "36 types of graph in seven families, from bar charts to Sankey flows to K5 and K3,3, each drawn from its data with when to use it, when to avoid it and one fact the build recomputes, plus a decision guide and a gallery of misleading charts.",
+      "tags": [
+        "Static site",
+        "Charts",
+        "Graph theory",
+        "Decision guide"
+      ]
+    },
+    {
+      "slug": "learnjavascript",
+      "title": "LearnJavaScript",
+      "url": "https://learnjavascript.shadw.app",
+      "group": "guides",
+      "grade": "B-",
+      "line": "33 JavaScript lessons and 32 exercises where every Node and browser example was run for real, a reference read from the engines, and the repository's own file-server sample answering real requests.",
+      "tags": [
+        "Static site",
+        "Lessons",
+        "Exercises",
+        "Runs in the browser"
+      ]
+    },
+    {
       "slug": "khemet",
       "title": "Khemet: Sands of the Ancient Gods",
       "url": "https://minecraft-khemet.shadw.app",
